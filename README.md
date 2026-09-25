@@ -31,6 +31,19 @@ python scripts/evaluate.py --checkpoint checkpoints/cello_virchow2/best_model.pt
 Only the test split is needed for evaluation: `python scripts/download_data.py --split test`.
 `--samples <id> ...` downloads individual samples.
 
+## Pretrained model
+
+The trained model (Virchow2 backbone) is available at
+[huggingface.co/gaozijun/CELLO](https://huggingface.co/gaozijun/CELLO). Access is granted on
+request on that page. Once approved, the tutorial downloads the model and one test sample, predicts
+every cell and prints the gene-wise PCC:
+
+```bash
+huggingface-cli login
+huggingface-cli download gaozijun/CELLO --local-dir cello_model
+python cello_model/tutorial.py --model cello_model --sample NCBI879
+```
+
 ## Data
 
 **10X-Xenium-52** pairs 52 H&E whole-slide images with single-cell Xenium spatial transcriptomics
