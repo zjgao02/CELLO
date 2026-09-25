@@ -1,0 +1,13 @@
+torch>=2.1
+torchvision
+timm>=1.0.9
+numpy
+pandas
+scipy
+pillow
+pyyaml
+anndata
+scanpy
+squidpy
+openslide-python
+huggingface_hub

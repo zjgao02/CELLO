@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# data, checkpoints and outputs
+data/xenium52/
+checkpoints/
+results/
+logs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.h5ad
+*.tif
+*.svs

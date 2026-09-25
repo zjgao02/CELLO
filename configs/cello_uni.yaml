@@ -1,0 +1,30 @@
+# CELLO with a UNI (ViT-L/16) backbone (encoder ablation). 16x16 px tokens -> 14x14 grid.
+vision_encoder: uni
+cell_feature_mode: cross_attn
+use_distance_bias: true
+model_dim: 768
+heads: 8
+dropout: 0.2
+img_size: 224
+max_cells_per_patch: 256
+
+l_gene: 1.0
+l_pg: 0.5
+
+epochs: 200
+batch_size_per_gpu: 64
+num_workers: 8
+lr_head: 2.0e-4
+weight_decay_head: 0.05
+lr_encoder: 5.0e-6
+lr_encoder_max: 2.0e-5
+weight_decay_encoder: 0.01
+freeze_encoder_ratio: 0.1
+gradual_unfreeze_ratio: 0.3
+grad_clip: 1.0
+grad_sync: independent
+
+val_every: 5
+val_batch_size: 64
+seed: 42
+output_dir: checkpoints/cello_uni
